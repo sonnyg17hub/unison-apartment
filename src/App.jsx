@@ -28,7 +28,7 @@ const lifestyle = ['CCTV Monitoring', 'Visitor Management', 'Parcel Receiving', 
 
 const optionalPaid = [
   { name: 'Bed Sheet Replacement', price: 'PHP 100' },
-  { name: 'Foam Bed', price: 'On time Fee of PHP 300' },
+  { name: 'Foam Bed', price: 'One time Fee of PHP 300' },
   { name: 'Short-term Extension', price: 'PHP 200 / day' },
   { name: 'Drinking Water', price: 'PHP 60 / Delivery of gallon' },
 ]
