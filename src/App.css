@@ -1,0 +1,91 @@
+:root {
+  --navy: #0b2447;
+  --navy-2: #163a6e;
+  --green: #1f9d55;
+  --green-dark: #167a41;
+  --red: #d62839;
+  --gray: #5f6b7a;
+  --line: #e1e5eb;
+  --soft: #f4f6f8;
+  --white: #fff;
+  --ink: #1b2430;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink); background: var(--white); line-height: 1.6;
+}
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2rem, 7vw, 3.4rem); font-weight: 800; max-width: 18ch; }
+h2 { font-size: clamp(1.5rem, 4.5vw, 2rem); margin-bottom: 1.25rem; color: var(--navy); }
+h3 { font-size: 1.05rem; }
+a { color: var(--green-dark); }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+
+.wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+.narrow { width: min(640px, 100% - 2.5rem); }
+.section { padding: 3.5rem 0; }
+.alt { background: var(--soft); }
+.gap { margin-top: 2.5rem; }
+
+.nav {
+  position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between;
+  align-items: center; padding: .75rem 1.25rem; background: var(--navy);
+}
+.brand { color: var(--white); font-weight: 700; text-decoration: none; }
+
+.btn {
+  font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 8px;
+  padding: .85rem 1.6rem; color: var(--white); transition: background .15s;
+}
+.btn-small { padding: .5rem 1rem; }
+.btn-green { background: var(--green); }
+.btn-green:hover { background: var(--green-dark); }
+
+.hero { background: linear-gradient(160deg, var(--navy) 60%, var(--navy-2)); color: var(--white); padding: 4.5rem 0; }
+.tag {
+  display: inline-block; background: var(--red); color: var(--white); font-size: .8rem;
+  font-weight: 700; padding: .2rem .7rem; border-radius: 999px; margin-bottom: 1rem;
+}
+.lead { color: #d3dcea; font-size: 1.1rem; margin: 1.25rem 0 2rem; max-width: 52ch; }
+
+.grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.card { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 10px; padding: 1.1rem 1.25rem; }
+.card.paid { border-left-color: var(--red); }
+.price { color: var(--green-dark); font-weight: 700; margin-top: .25rem; }
+.price.red { color: var(--red); }
+
+.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.chips li { background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: .4rem 1rem; font-weight: 500; }
+.chips li::before { content: "\2713"; color: var(--green); margin-right: .5rem; font-weight: 700; }
+
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.shot { aspect-ratio: 4 / 3; border-radius: 10px; display: flex; align-items: flex-end; padding: .75rem; color: var(--white); font-weight: 600; }
+.s1 { background: linear-gradient(135deg, #1f9d55, #0b2447); }
+.s2 { background: linear-gradient(135deg, #163a6e, #5f6b7a); }
+.s3 { background: linear-gradient(135deg, #5f6b7a, #1f9d55); }
+.s4 { background: linear-gradient(135deg, #0b2447, #d62839); }
+.s5 { background: linear-gradient(135deg, #163a6e, #5f6b7a); }
+.s6 { background: linear-gradient(135deg, #0b2447, #d62839); }
+
+.book { background: var(--navy); color: var(--white); }
+.book h2 { color: var(--white); }
+form { display: grid; gap: 1rem; }
+label { display: grid; gap: .35rem; font-weight: 600; }
+input, select { font: inherit; padding: .75rem; border-radius: 8px; border: 1px solid var(--gray); background: var(--white); color: var(--ink); }
+
+.footer { background: #071832; color: #c3cedf; padding: 2rem 0; }
+.foot { display: grid; gap: 1.25rem; }
+.footer strong, .footer a { color: var(--white); }
+
+@media (min-width: 640px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery { grid-template-columns: repeat(6, 1fr); }
+  .foot { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  .section { padding: 4.5rem 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
