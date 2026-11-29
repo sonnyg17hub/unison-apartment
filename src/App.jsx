@@ -144,10 +144,10 @@ export default function App() {
 
         <section className="section book" id="book">
           <div className="wrap narrow">
-            <h2>Send your Prefered stay and we will call you back.</h2>
+            <h2>Send your inquiry.</h2>
             {status === 'sent' ? (
               <p className="lead">
-                Thank you! We received your booking request and will contact you soon.
+                Thank you! We received your inquiry and will contact you soon.
                 For urgent concerns, call us at {PHONE}.
               </p>
             ) : (
