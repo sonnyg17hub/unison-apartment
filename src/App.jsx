@@ -11,11 +11,11 @@ const FACEBOOK_URL = 'https://www.facebook.com/uarmagt/'
 
 // Accommodation: price = placeholder
 const accommodation = [
-  { name: 'Shared Room', price: 'From PHP 3000.00 / month' },
-  { name: 'Bedspace Rental', price: 'From PHP 1,800 / month' },
+  { name: 'Shared Room', price: 'From PHP 3,000.00 / month' },
+  { name: 'Bedspace Rental', price: 'From PHP 1,800.00 / month' },
   { name: 'Transient Stay', price: 'From PHP 150.00 / night' },
-  { name: 'Monthly Rental', price: 'From PHP 2,200 / month' },
-  { name: 'Long-term Rental', price: 'From PHP 2,000 / month' },
+  { name: 'Monthly Rental', price: 'From PHP 2,200.00 / month' },
+  { name: 'Long-term Rental', price: 'From PHP 2,000.00 / month' },
   
 ]
 
@@ -36,7 +36,7 @@ const optionalPaid = [
 const gallery = ['Shared Room 2P', 'Shared Room 4P','Shared Room 6P', 'Bathroom', 'Common Area', 'Exterior']
 /* =========================================================== */
 
-const bookingOptions = [...accommodation.map((a) => a.name), ...optionalPaid.map((o) => o.name)]
+const bookingOptions = [...accommodation.map((a) => a.name)]
 
 function goBook(e) {
   if (e) e.preventDefault()
