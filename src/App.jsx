@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { supabase } from './supabase'
 
 /* ========== PALITAN MO LAHAT NG NASA ITAAS NA ITO ========== */
 const BUSINESS = 'Unison Apartment (Bedspace) Rental'
@@ -16,7 +17,6 @@ const accommodation = [
   { name: 'Transient Stay', price: 'From PHP 150.00 / night' },
   { name: 'Monthly Rental', price: 'From PHP 2,200.00 / month' },
   { name: 'Long-term Rental', price: 'From PHP 2,000.00 / month' },
-  
 ]
 
 const utilities = [
@@ -33,10 +33,13 @@ const optionalPaid = [
   { name: 'Drinking Water', price: 'PHP 60 / Delivery of gallon' },
 ]
 
-const gallery = ['Shared Room 2P', 'Shared Room 4P','Shared Room 6P', 'Bathroom', 'Common Area', 'Exterior']
+const gallery = ['Shared Room 2P', 'Shared Room 4P', 'Shared Room 6P', 'Bathroom', 'Common Area', 'Exterior']
 /* =========================================================== */
 
 const bookingOptions = [...accommodation.map((a) => a.name)]
+
+// Petsa ngayon (local time) para hindi makapili ng nakaraang araw
+const today = new Date().toLocaleDateString('en-CA')
 
 function goBook(e) {
   if (e) e.preventDefault()
@@ -44,12 +47,29 @@ function goBook(e) {
 }
 
 export default function App() {
-  const [sent, setSent] = useState(false)
+  // 'idle' | 'sending' | 'sent' | 'error'
+  const [status, setStatus] = useState('idle')
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    // Placeholder pa lang. Kokonekta natin sa Supabase sa susunod.
-    setSent(true)
+    const form = e.target
+    const f = new FormData(form)
+    setStatus('sending')
+
+    const { error } = await supabase.from('bookings').insert({
+      name: String(f.get('name')).trim(),
+      phone: String(f.get('phone')).trim(),
+      service: f.get('service'),
+      preferred_date: f.get('date'),
+    })
+
+    if (error) {
+      console.error(error)
+      setStatus('error')
+    } else {
+      form.reset()
+      setStatus('sent')
+    }
   }
 
   return (
@@ -125,20 +145,34 @@ export default function App() {
         <section className="section book" id="book">
           <div className="wrap narrow">
             <h2>Book your stay</h2>
-            {sent ? (
-              <p className="lead">Thank you. This form is not connected yet, so please contact us at {PHONE}.</p>
+            {status === 'sent' ? (
+              <p className="lead">
+                Thank you! We received your booking request and will contact you soon.
+                For urgent concerns, call us at {PHONE}.
+              </p>
             ) : (
               <form onSubmit={handleSubmit}>
-                <label>Full name<input name="name" required type="text" placeholder="Juan Dela Cruz" /></label>
-                <label>Phone number<input name="phone" required type="tel" placeholder="09XX XXX XXXX" /></label>
+                <label>Full name
+                  <input name="name" required type="text" minLength={2} maxLength={100} placeholder="Juan Dela Cruz" />
+                </label>
+                <label>Phone number
+                  <input name="phone" required type="tel" minLength={7} maxLength={20} placeholder="09XX XXX XXXX" />
+                </label>
                 <label>Service
                   <select name="service" defaultValue="" required>
                     <option value="" disabled>Choose one</option>
                     {bookingOptions.map((o, i) => <option key={o + i}>{o}</option>)}
                   </select>
                 </label>
-                <label>Preferred date<input name="date" required type="date" /></label>
-                <button className="btn btn-green" type="submit">Send booking request</button>
+                <label>Preferred date
+                  <input name="date" required type="date" min={today} />
+                </label>
+                <button className="btn btn-green" type="submit" disabled={status === 'sending'}>
+                  {status === 'sending' ? 'Sending...' : 'Send booking request'}
+                </button>
+                {status === 'error' && (
+                  <p role="alert">Something went wrong. Please try again or call us at {PHONE}.</p>
+                )}
               </form>
             )}
           </div>
