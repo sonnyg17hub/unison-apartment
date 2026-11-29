@@ -76,7 +76,7 @@ export default function App() {
     <>
       <header className="nav">
         <a className="brand" href="#top">{BUSINESS}</a>
-        <button className="btn btn-green btn-small" onClick={goBook}>Book Now</button>
+        <button className="btn btn-green btn-small" onClick={goBook}>Inquire Now</button>
       </header>
 
       <main id="top">
@@ -85,7 +85,7 @@ export default function App() {
             <p className="tag">Indang, Cavite</p>
             <h1>{HEADLINE}</h1>
             <p className="lead">{SUBHEAD}</p>
-            <button className="btn btn-green" onClick={goBook}>Book Now</button>
+            <button className="btn btn-green" onClick={goBook}>Inquire Now</button>
           </div>
         </section>
 
@@ -144,7 +144,7 @@ export default function App() {
 
         <section className="section book" id="book">
           <div className="wrap narrow">
-            <h2>Book your stay</h2>
+            <h2>Send your Prefered stay and we will call you back.</h2>
             {status === 'sent' ? (
               <p className="lead">
                 Thank you! We received your booking request and will contact you soon.
